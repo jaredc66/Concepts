@@ -371,7 +371,7 @@ function Socials({ site, tone = 'light' }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {site.socials.map((s) => (
-        <li key={s.url}><a href={s.url} target="_blank" rel="noopener" aria-label={s.label} className={`inline-flex items-center gap-2 rounded-md border px-3 py-2 text-[14px] font-medium transition-colors ${cls}`}><SocialIcon kind={s.kind} />{tone === 'light' && s.label}</a></li>
+        <li key={s.url}><a href={s.url} target="_blank" rel="noopener" aria-label={s.label} className={`inline-flex items-center gap-2 rounded-md border px-3 py-2 text-[14px] font-medium transition-colors ${cls}`}><SocialIcon kind={s.kind} />{(tone === 'light' || !['facebook', 'instagram', 'x', 'youtube', 'tiktok'].includes(s.kind)) && s.label}</a></li>
       ))}
     </ul>
   )
