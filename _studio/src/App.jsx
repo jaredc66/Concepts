@@ -14,6 +14,7 @@ function SocialIcon({ kind, className = 'size-[18px]' }) {
   if (kind === 'x') return <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.8-5.5 5.8H2.6l7-7.9L2.1 3.5h6.2l4.3 5.3 5.2-5.3Zm-1 15.3h1.7L7.4 5.1H5.6l11.2 13.7Z" /></svg>
   if (kind === 'youtube') return <svg {...common}><rect x="3" y="6" width="18" height="12" rx="3.5" /><path d="M10.5 9.5v5l4-2.5-4-2.5Z" fill="currentColor" /></svg>
   if (kind === 'tiktok') return <svg {...common}><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.3 2 3.8 4.5 4" /></svg>
+  if (kind === 'order') return <ShoppingBag className={className} strokeWidth={1.7} />
   return <Star className={className} strokeWidth={1.7} />
 }
 
@@ -403,7 +404,7 @@ function Visit({ site }) {
             {!v.locations && <div className="flex gap-4"><Phone className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} /><a href={`tel:${site.tel}`} className="font-semibold underline tnum">{site.phone}</a></div>}
             {v.locations && v.hoursNote && <p className="text-[14px] text-ink-soft">{v.hoursNote}</p>}
             {v.email && <div className="flex gap-4"><Mail className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} /><a href={`mailto:${v.email}`} className="font-semibold underline">{v.email}</a></div>}
-            <div><p className="mb-3 text-[14px] font-semibold text-ink-soft">Follow {site.name}</p><Socials site={site} /></div>
+            {site.socials?.length > 0 && <div><p className="mb-3 text-[14px] font-semibold text-ink-soft">{site.socialsTitle || `Follow ${site.name}`}</p><Socials site={site} /></div>}
           </div>
         </Reveal>
         <Reveal delay={0.08}>
