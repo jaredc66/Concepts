@@ -11,7 +11,7 @@ function SocialIcon({ kind, className = 'size-[18px]' }) {
   const common = { className, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
   if (kind === 'facebook') return <svg {...common}><path d="M14 8h2.5V4.5H14c-2.2 0-3.5 1.5-3.5 3.7V10H8v3.5h2.5V20H14v-6.5h2.5L17 10h-3V8.6c0-.4.2-.6.6-.6Z" /></svg>
   if (kind === 'instagram') return <svg {...common}><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.9" cy="7.1" r=".6" fill="currentColor" /></svg>
-  if (kind === 'x') return <svg {...common}><path d="M5 5l14 14M19 5L5 19" /></svg>
+  if (kind === 'x') return <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.8-5.5 5.8H2.6l7-7.9L2.1 3.5h6.2l4.3 5.3 5.2-5.3Zm-1 15.3h1.7L7.4 5.1H5.6l11.2 13.7Z" /></svg>
   if (kind === 'youtube') return <svg {...common}><rect x="3" y="6" width="18" height="12" rx="3.5" /><path d="M10.5 9.5v5l4-2.5-4-2.5Z" fill="currentColor" /></svg>
   if (kind === 'tiktok') return <svg {...common}><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.3 2 3.8 4.5 4" /></svg>
   return <Star className={className} strokeWidth={1.7} />
