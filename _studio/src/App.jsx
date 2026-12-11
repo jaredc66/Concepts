@@ -385,15 +385,23 @@ function Visit({ site }) {
         <Reveal>
           <h2 className="display text-[clamp(2.8rem,6vw,4.4rem)]">Visit</h2>
           <div className="mt-9 space-y-8 text-[16px]">
+            {v.locations ? v.locations.map((l) => (
+              <div key={l.name} className="flex gap-4"><MapPin className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} />
+                <div><p className="display text-[24px]">{l.name}</p><p className="mt-1">{l.address1}, {l.address2}</p>
+                  <p className="mt-1"><a href={`tel:${l.tel}`} className="font-semibold underline tnum">{l.phone}</a>{l.note && <span className="text-ink-soft"> · {l.note}</span>}</p>
+                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(l.mapQuery)}`} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1.5 font-semibold text-brand underline"><Navigation className="size-4" />Get directions</a></div></div>
+            )) : (
             <div className="flex gap-4"><MapPin className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} />
               <div><p className="font-semibold">{v.address1}</p><p className="text-ink-soft">{v.address2}</p>
                 <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.mapQuery)}`} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1.5 font-semibold text-brand underline"><Navigation className="size-4" />Get directions</a></div></div>
-            <div className="flex gap-4"><Clock className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} />
+            )}
+            {v.hours && <div className="flex gap-4"><Clock className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} />
               <div className="w-full max-w-[380px]">
                 <table className="w-full tnum"><tbody>{v.hours.map(([d, h]) => <tr key={d} className="border-b border-rule last:border-0"><td className="py-2 pr-4">{d}</td><td className="py-2 text-right font-semibold">{h}</td></tr>)}</tbody></table>
                 {v.hoursNote && <p className="mt-2 text-[14px] text-ink-soft">{v.hoursNote}</p>}
-              </div></div>
-            <div className="flex gap-4"><Phone className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} /><a href={`tel:${site.tel}`} className="font-semibold underline tnum">{site.phone}</a></div>
+              </div></div>}
+            {!v.locations && <div className="flex gap-4"><Phone className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} /><a href={`tel:${site.tel}`} className="font-semibold underline tnum">{site.phone}</a></div>}
+            {v.locations && v.hoursNote && <p className="text-[14px] text-ink-soft">{v.hoursNote}</p>}
             {v.email && <div className="flex gap-4"><Mail className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.8} /><a href={`mailto:${v.email}`} className="font-semibold underline">{v.email}</a></div>}
             <div><p className="mb-3 text-[14px] font-semibold text-ink-soft">Follow {site.name}</p><Socials site={site} /></div>
           </div>
@@ -419,7 +427,7 @@ function Footer({ site }) {
           </div>
           <div className="space-y-4 md:text-right">
             <a href={`tel:${site.tel}`} className="block text-[17px] font-semibold underline tnum">{site.phone}</a>
-            <p className="text-[14px] text-night-soft">{site.visit.address1}<br />{site.visit.address2}</p>
+            {site.visit.locations ? site.visit.locations.map((l) => <p key={l.name} className="text-[14px] text-night-soft">{l.name}: {l.address1}, {l.address2} · <a href={`tel:${l.tel}`} className="underline">{l.phone}</a></p>) : <p className="text-[14px] text-night-soft">{site.visit.address1}<br />{site.visit.address2}</p>}
             <div className="md:flex md:justify-end"><Socials site={site} tone="dark" /></div>
           </div>
         </div>
