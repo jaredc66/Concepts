@@ -192,7 +192,6 @@ export default {
     email: 'info@veronafarmingdale.com',
   },
   socials: [
-    { kind: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/search/top?q=verona%20farmingdale' },
     { kind: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/veronafarmingdale' },
   ],
   footerLine: 'Old-world Italian dining and private parties on Melville Road.',

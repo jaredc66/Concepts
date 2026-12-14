@@ -129,7 +129,7 @@ export default {
     hoursNote: 'Dine in, takeout and slices at the counter.',
   },
   socials: [
-    { kind: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=145159272192393' },
+    { kind: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/pages/Colosseo-Pizza/145159272192393' },
   ],
   footerLine: 'Family owned and making old-school pizza in Port Jefferson Station since 1980.',
   photoCredit: 'Photos from Colosseo’s current website.',

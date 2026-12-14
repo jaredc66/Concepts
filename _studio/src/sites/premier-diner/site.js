@@ -21,7 +21,7 @@ export default {
     photo: 'sign-exterior.jpg', alt: 'The chrome Premier Diner sign and the diner on Commack Road', position: '18% 45%',
     size: 'text-[clamp(3.4rem,10vw,8rem)]',
     tagline: 'Breakfast, lunch and dinner on Commack Road, seven days a week. Family-run by the Georgatos family for twenty years.',
-    secondary: { label: 'Call for pickup', href: 'tel:+16314621432' },
+    secondary: { label: 'Order online', href: 'https://order.online/store/premier-diner-115644' },
     facts: ['Open daily 7 AM – 11 PM', 'Famous lamb chops', 'Fireplace room and new bar'],
   },
   story: {
